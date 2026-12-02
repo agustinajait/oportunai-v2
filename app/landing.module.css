@@ -2173,3 +2173,72 @@
   }
   .capacitateDesc { display: block; }
 }
+
+/* ════════════════════════════════════════════════
+   EMPRESA COMPLETO — Cómo funciona
+   ════════════════════════════════════════════════ */
+.empFullHeader {
+  background: linear-gradient(140deg, #0B1E1D 0%, #0A5A50 40%, #0A9485 70%, #14C7A8 100%);
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+.empFullHeaderInner {
+  padding: 72px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+.empFullBody {
+  background: #f8f7ff;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.empFullBodyInner {
+  padding: 64px 60px 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.empFullStepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 52px;
+}
+.empFullFeatGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 900px) {
+  .empFullHeaderInner {
+    grid-template-columns: 1fr;
+    padding: 48px 32px;
+    gap: 32px;
+  }
+  .empFullBodyInner {
+    padding: 48px 32px 56px;
+  }
+  .empFullStepsGrid {
+    grid-template-columns: 1fr;
+    margin-bottom: 36px;
+  }
+  .empFullFeatGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .empFullHeaderInner {
+    padding: 36px 20px;
+  }
+  .empFullBodyInner {
+    padding: 36px 20px 48px;
+  }
+  .empFullFeatGrid {
+    grid-template-columns: 1fr;
+  }
+}

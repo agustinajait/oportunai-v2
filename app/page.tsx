@@ -494,27 +494,86 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* ── EMPRESA ── */}
-      <section className={`${s.empNewSec} sr-up`}>
-        <div className={s.empNewL}>
-          <div className={s.empNewIcon}><Building2 size={26} strokeWidth={1.75}/></div>
-          <h2 className={s.empNewH}>¿Sos una empresa y buscás<br/>personas para tu equipo?</h2>
-          <p className={s.empNewSub}>Conocé perfiles laborales y VideoCV de personas que están buscando nuevas oportunidades.</p>
-          <div className={s.empNewBtns}>
-            <Link href="/register-empresa" className={s.empNewBtnP}>Registrarme como empresa</Link>
-            <Link href="/register-empresa" className={s.empNewBtnS}>Más información para empresas →</Link>
+      {/* ── EMPRESA — Cómo funciona ── */}
+      <section>
+
+        {/* Header dark + video */}
+        <div className={`${s.empFullHeader} sr-up`}>
+          <div className={s.empFullHeaderInner}>
+            <div>
+              <span style={{ display: 'inline-block', background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)', color: 'rgba(255,255,255,0.90)', borderRadius: 20, padding: '4px 14px', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 20 }}>Para empresas y reclutadores</span>
+              <h2 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 42, fontWeight: 800, color: '#fff', lineHeight: 1.1, letterSpacing: '-0.03em', margin: '0 0 16px' }}>
+                Conocé al candidato<br/><span style={{ color: '#7FFFD4' }}>antes de la entrevista</span>
+              </h2>
+              <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,0.72)', lineHeight: 1.65, maxWidth: 400, margin: '0 0 28px' }}>
+                Accedé a perfiles completos con VideoCV, CV descargable, habilidades y certificados. Sin publicar una búsqueda.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 28 }}>
+                {['VideoCV incluido', 'CV descargable', 'Acceso gratuito'].map(t => (
+                  <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 20, padding: '5px 12px', fontSize: 12.5, fontWeight: 600, color: 'rgba(255,255,255,0.88)' }}>
+                    <CircleCheck size={12} strokeWidth={2} /> {t}
+                  </span>
+                ))}
+              </div>
+              <Link href="/register-empresa" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', color: '#0A9485', borderRadius: 12, padding: '13px 24px', fontSize: 14.5, fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.20)' }}>
+                <Building2 size={16} strokeWidth={2} /> Registrarme como empresa
+              </Link>
+            </div>
+            <div className={s.empNewVideoWrap}>
+              <video src="/lv_0_20260820064441.mp4" autoPlay muted loop playsInline className={s.empNewVideo} />
+            </div>
           </div>
         </div>
-        <div className={s.empNewVideoWrap}>
-          <video
-            src="/lv_0_20260820064441.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className={s.empNewVideo}
-          />
+
+        {/* Steps + features */}
+        <div className={`${s.empFullBody} sr-up`}>
+          <div className={s.empFullBodyInner}>
+            <p className={s.eyebrow} style={{ color: '#0A9485' }}>Cómo funciona para empresas</p>
+            <h3 className={s.secH} style={{ marginBottom: 28 }}>Del perfil a la entrevista, en 3 pasos.</h3>
+            <div className={s.empFullStepsGrid}>
+              {([
+                { n: '1', numBg: '#0A9485', icoBg: 'rgba(10,148,133,0.10)', icoColor: '#0A9485', Icon: ClipboardList, t: 'Recibís el perfil', d: 'El candidato comparte su link único. Accedés a VideoCV, CV, habilidades y certificados en un solo lugar.' },
+                { n: '2', numBg: '#5B3FE0', icoBg: 'rgba(91,63,224,0.10)',  icoColor: '#5B3FE0', Icon: Video,         t: 'Mirás el VideoCV', d: 'En 90 segundos evaluás actitud, comunicación y personalidad antes de invertir tiempo en una entrevista.' },
+                { n: '3', numBg: '#F97316', icoBg: 'rgba(249,115,22,0.10)', icoColor: '#F97316', Icon: Handshake,     t: 'Contactás directamente', d: 'Descargás el CV, revisás certificados y contactás al candidato. Sin intermediarios ni plataformas.' },
+              ] as const).map(step => (
+                <div key={step.n} style={{ background: '#fff', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: 20, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: step.numBg, color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Poppins', sans-serif", flexShrink: 0 }}>{step.n}</div>
+                  <div style={{ width: 54, height: 54, borderRadius: 14, background: step.icoBg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <step.Icon size={26} strokeWidth={1.75} color={step.icoColor} />
+                  </div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', lineHeight: 1.2 }}>{step.t}</div>
+                  <p style={{ fontSize: 13, color: '#64748b', lineHeight: 1.6, margin: 0 }}>{step.d}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className={s.eyebrow} style={{ marginBottom: 16 }}>Incluido en cada perfil</p>
+            <div className={s.empFullFeatGrid}>
+              {([
+                { Icon: Video,      color: '#5B3FE0', bg: 'rgba(91,63,224,0.09)',  t: 'VideoCV',         d: 'El candidato en video, en 90 segundos. Actitud y comunicación real, antes de llamarlo.' },
+                { Icon: FileText,   color: '#0A9485', bg: 'rgba(10,148,133,0.09)', t: 'CV descargable',  d: 'CV profesional listo para bajar en PDF o Word, optimizado para pasar filtros automáticos.' },
+                { Icon: User,       color: '#F97316', bg: 'rgba(249,115,22,0.09)', t: 'Perfil completo', d: 'Experiencia, habilidades, educación y datos de contacto en un solo link compartible.' },
+                { Icon: BadgeCheck, color: '#22C55E', bg: 'rgba(34,197,94,0.09)',  t: 'Certificados',    d: 'Cursos completados y certificados digitales verificados, incluidos en el perfil público.' },
+              ] as const).map(f => (
+                <div key={f.t} style={{ background: '#fff', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: 16, padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ width: 44, height: 44, borderRadius: 12, background: f.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <f.Icon size={22} strokeWidth={1.75} color={f.color} />
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{f.t}</div>
+                  <p style={{ fontSize: 12.5, color: '#64748b', lineHeight: 1.6, margin: 0 }}>{f.d}</p>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ textAlign: 'center' }}>
+              <Link href="/register-empresa" className={s.heroNewCtaBtn} style={{ display: 'inline-flex', background: 'linear-gradient(135deg, #089180 0%, #0A9485 55%, #14C7A8 100%)', boxShadow: '0 4px 20px rgba(20,199,168,0.35)' }}>
+                <Building2 size={16} strokeWidth={2} /> Crear cuenta gratuita como empresa
+              </Link>
+              <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 10 }}>Sin costo · Acceso inmediato</p>
+            </div>
+          </div>
         </div>
+
       </section>
 
       {/* ── STATS BAR ── */}

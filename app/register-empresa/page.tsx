@@ -7,6 +7,7 @@ import {
   Sparkles, Target, Play, Send,
 } from 'lucide-react';
 import s from '../landing.module.css';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export const metadata: Metadata = {
   title: 'OportunAI para Empresas | Encontrá al candidato antes de la entrevista',
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function EmpresasPage() {
   return (
     <div className={s.wrapper}>
+      <ScrollReveal />
 
       {/* NAV */}
       <nav className={s.nav}>

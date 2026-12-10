@@ -676,7 +676,7 @@ export default async function LandingPage() {
       <section className={s.ctaFinal}>
         <p className={s.ctaTag}>Desde el celular · 2 minutos</p>
         <h2 className={s.ctaH}>Tu próximo trabajo<br/>empieza acá.</h2>
-        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 15, margin: '0 0 28px', maxWidth: 420, textAlign: 'center', lineHeight: 1.6 }}>
+        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 15, margin: '0 auto 28px', maxWidth: 420, textAlign: 'center', lineHeight: 1.6 }}>
           Creá tu perfil, grabá tu VideoCV y nosotros te armamos el CV.
         </p>
         <div className={s.ctaBtns}>
